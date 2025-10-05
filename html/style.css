@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Lockpick Game Styles */
+.lockpick-container {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.lockpick-bar {
+    width: 100%;
+    height: 80px;
+    background-color: #222;
+    border-radius: 5px;
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.lockpick-slider {
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    background-color: white;
+    left: 0;
+    z-index: 10;
+}
+
+.lockpick-target {
+    position: absolute;
+    height: 100%;
+    background-color: rgba(76, 175, 80, 0.3);
+    z-index: 5;
+}
+
+.game-instructions {
+    width: 100%;
+    text-align: center;
+}
+
+.key-prompt {
+    color: white;
+    font-size: 18px;
+    padding: 10px;
+}
+
+.key {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Wire Cut Game Styles */
+.wirecut-container {
+    width: 400px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.wires {
+    width: 100%;
+    background-color: #222;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    min-height: 300px;
+}
+
+.wire {
+    height: 10px;
+    margin: 15px 0;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.wire.red { background-color: #f44336; }
+.wire.blue { background-color: #2196F3; }
+.wire.green { background-color: #4CAF50; }
+.wire.yellow { background-color: #FFEB3B; }
+.wire.white { background-color: #FFFFFF; }
+
+.wire.cut {
+    background-color: transparent;
+}
+
+.wire.cut::before,
+.wire.cut::after {
+    content: '';
+    position: absolute;
+    width: 45%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.wire.cut.red::before, .wire.cut.red::after { background-color: #f44336; }
+.wire.cut.blue::before, .wire.cut.blue::after { background-color: #2196F3; }
+.wire.cut.green::before, .wire.cut.green::after { background-color: #4CAF50; }
+.wire.cut.yellow::before, .wire.cut.yellow::after { background-color: #FFEB3B; }
+.wire.cut.white::before, .wire.cut.white::after { background-color: #FFFFFF; }
+
+.wire.cut::before {
+    left: 0;
+}
+
+.wire.cut::after {
+    right: 0;
+}
+
+/* Safe Hack Game Styles */
+.safehack-container {
+    width: 400px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.safe-display {
+    width: 100%;
+    height: 80px;
+    background-color: #222;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#safe-code {
+    font-size: 36px;
+    color: #4CAF50;
+    font-family: monospace;
+    letter-spacing: 5px;
+}
+
+#safe-message {
+    font-size: 14px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.safe-keypad {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+    margin-bottom: 20px;
+}
+
+.keypad-button {
+    height: 60px;
+    background-color: #333;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.keypad-button:hover {
+    background-color: #444;
+}
+
+.keypad-button:active {
+    background-color: #555;
+}
+
+/* Memory Game Styles */
+.memorygame-container {
+    width: 400px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-gap: 10px;
+    margin-bottom: 20px;
+}
+
+.memory-cell {
+    width: 70px;
+    height: 70px;
+    background-color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.memory-cell.highlight {
+    background-color: #4CAF50;
+}
+
+.memory-cell.selected {
+    background-color: #2196F3;
+}
+
+.memory-cell.error {
+    background-color: #f44336;
+}
+
+/* Animations */
+@keyframes slide {
+    0% { left: 0; }
+    50% { left: calc(100% - 10px); }
+    100% { left: 0; }
+}
+
+@keyframes flash {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.success {
+    background-color: #4CAF50 !important;
+}
+
+.failure {
+    background-color: #f44336 !important;
+}

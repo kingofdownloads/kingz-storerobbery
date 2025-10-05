@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingz Minigames</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/skillbar.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Container for the active minigame -->
+        <div id="game-container" class="hidden">
+            <!-- Lockpick Game -->
+            <div id="lockpick-game" class="game-content hidden">
+                <div class="lockpick-container">
+                    <div class="lockpick-bar">
+                        <div class="lockpick-slider"></div>
+                        <div class="lockpick-target"></div>
+                    </div>
+                    <div class="game-instructions">
+                        <div class="key-prompt">Press <span class="key">SPACE</span> when the slider is in the green zone</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Bar Game -->
+            <div id="skillbar-game" class="game-content hidden">
+                <!-- Content will be added dynamically -->
+            </div>
+            
+            <!-- Wire Cut Game -->
+            <div id="wirecut-game" class="game-content hidden">
+                <div class="wirecut-container">
+                    <div class="wires" id="wires"></div>
+                    <div class="game-instructions">
+                        <div class="key-prompt">Click on the correct wires to cut</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Safe Hack Game -->
+            <div id="safehack-game" class="game-content hidden">
+                <div class="safehack-container">
+                    <div class="safe-display">
+                        <div id="safe-code">0000</div>
+                        <div id="safe-message">Enter Code</div>
+                    </div>
+                    <div class="safe-keypad" id="safe-keypad"></div>
+                    <div class="game-instructions">
+                        <div class="key-prompt">Enter the correct combination</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Memory Game -->
+            <div id="memorygame-game" class="game-content hidden">
+                <div class="memorygame-container">
+                    <div class="memory-grid" id="memory-grid"></div>
+                    <div class="game-instructions">
+                        <div class="key-prompt">Memorize the pattern and repeat it</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="games/lockpick/lockpick.js"></script>
+    <script src="games/wirecut/wirecut.js"></script>
+    <script src="games/safehack/safehack.js"></script>
+    <script src="games/memorygame/memorygame.js"></script>
+    <script src="games/skillbar/skillbar.js"></script>
+</body>
+</html>
